@@ -13,6 +13,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import WardrobeShowcase from "./WardrobeShowcase";
 import MissionBoard from "./MissionBoard";
 import SkillWheel from "./SkillWheel";
+import ArchitectureDiagrams from "./ArchitectureDiagrams";
 
 /* ===== Edit these ===== */
 // Put your photo in src/assets and import it, e.g.
@@ -298,8 +299,8 @@ function Experience() {
           </motion.div>
         ))}
       </div>
-
       <MissionBoard />
+      <ArchitectureDiagrams/>
     </>
   );
 }
