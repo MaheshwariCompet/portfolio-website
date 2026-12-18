@@ -11,7 +11,6 @@ import {
 } from "react-icons/fi";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import WardrobeShowcase from "./WardrobeShowcase";
-import ArchitectureDiagrams from "./ArchitectureDiagrams";
 import MissionBoard from "./MissionBoard";
 import SkillWheel from "./SkillWheel";
 
@@ -196,7 +195,7 @@ function Hero() {
   ];
   const focus = [
     { title: "Full Stack", stack: ".NET, SQL, React & Microsoft Azure" },
-    { title: "AI / LLM", stack: "Python, FastAPI, Gemini, Claude & ChatGPT" },
+    { title: "Forward Deployed Engineer", stack: "Python, FastAPI, LangGraph, LangChain & LlamaIndex" },
   ];
   return (
     <div>
@@ -210,16 +209,15 @@ function Hero() {
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.15 }}
-            className="mt-5 inline-block -rotate-1 border-[3px] border-black bg-amber-400 px-4 py-1 font-comic text-xl tracking-wider text-black shadow-[4px_4px_0_#22E6F2] md:text-3xl"
+            className="mt-5 inline-block -rotate-1 border-[3px] border-black bg-amber-400 px-4 py-1 font-comic text-xl tracking-wider text-black shadow-[4px_4px_0_#22E6F2] md:text-2xl"
           >
-            .NET Fullstack Developer, AI/LLM Integration
+            Forward Deployed Engineer & .NET Fullstack Developer
           </motion.p>
           <motion.p
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.8 }}
             className="mt-6 max-w-xl text-sm leading-relaxed text-zinc-400 md:text-base"
           >
-            Building scalable full stack web applications with .NET, SQL Server & React, and AI-powered
-            platforms with Python, FastAPI, React & modern LLM APIs.
+            Building production RAG and AI agents with Python, FastAPI, LangGraph, and LlamaIndex—backed by 3+ years of full-stack engineering with .NET, React, and SQL Server.
           </motion.p>
 
           <motion.div
@@ -302,7 +300,6 @@ function Experience() {
       </div>
 
       <MissionBoard />
-      <ArchitectureDiagrams />
     </>
   );
 }
