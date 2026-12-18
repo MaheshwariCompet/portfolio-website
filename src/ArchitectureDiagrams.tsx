@@ -98,60 +98,60 @@ const EDGE = [
   { icon: FiGlobe, title: "Time zones", breaks: "Users sit in different regions.", fix: "Schedules and notifications render per configured local time zone." },
 ];
 
-function LayerExplorer() {
-  const [i, setI] = useState(0);
-  const L = LAYERS[i];
-  return (
-    <div className="grid gap-4 md:grid-cols-[1fr_1.2fr]">
-      <div role="tablist" aria-orientation="vertical" className="flex flex-col gap-2">
-        {LAYERS.map((l, n) => (
-          <button key={l.name} role="tab" aria-selected={n === i} onClick={() => setI(n)} onFocus={() => setI(n)}
-            onPointerEnter={(e) => { if (e.pointerType === "mouse") setI(n); }}
-            style={{ marginLeft: n === i ? 0 : 12 }}
-            className={`flex items-center gap-3 border-[3px] border-black px-3 py-2 text-left shadow-[3px_3px_0_#d9822b] transition-all duration-200 ${n === i ? "bg-cyan-400 text-black" : "bg-amber-400/90 text-black hover:bg-amber-300"}`}>
-            <l.icon className="h-5 w-5 shrink-0" />
-            <span className="font-comic text-lg tracking-wider">{l.name}</span>
-            <span className="ml-auto text-[11px] font-semibold opacity-75">{l.tag}</span>
-          </button>
-        ))}
-      </div>
-      <div className="flex items-center border-[3px] border-cyan-400 bg-[#0d2428] p-6 shadow-[6px_6px_0_#0b6b73]">
-        <AnimatePresence mode="wait">
-          <motion.div key={L.name} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
-            <L.icon className="h-10 w-10 text-cyan-300" />
-            <div className="mt-3 font-comic text-3xl tracking-wider text-white">{L.name}</div>
-            <div className="mt-1 inline-block border-2 border-black bg-amber-400 px-2 text-xs font-semibold text-black">{L.tag}</div>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-300">{L.detail}</p>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </div>
-  );
-}
+// function LayerExplorer() {
+//   const [i, setI] = useState(0);
+//   const L = LAYERS[i];
+//   return (
+//     <div className="grid gap-4 md:grid-cols-[1fr_1.2fr]">
+//       <div role="tablist" aria-orientation="vertical" className="flex flex-col gap-2">
+//         {LAYERS.map((l, n) => (
+//           <button key={l.name} role="tab" aria-selected={n === i} onClick={() => setI(n)} onFocus={() => setI(n)}
+//             onPointerEnter={(e) => { if (e.pointerType === "mouse") setI(n); }}
+//             style={{ marginLeft: n === i ? 0 : 12 }}
+//             className={`flex items-center gap-3 border-[3px] border-black px-3 py-2 text-left shadow-[3px_3px_0_#d9822b] transition-all duration-200 ${n === i ? "bg-cyan-400 text-black" : "bg-amber-400/90 text-black hover:bg-amber-300"}`}>
+//             <l.icon className="h-5 w-5 shrink-0" />
+//             <span className="font-comic text-lg tracking-wider">{l.name}</span>
+//             <span className="ml-auto text-[11px] font-semibold opacity-75">{l.tag}</span>
+//           </button>
+//         ))}
+//       </div>
+//       <div className="flex items-center border-[3px] border-cyan-400 bg-[#0d2428] p-6 shadow-[6px_6px_0_#0b6b73]">
+//         <AnimatePresence mode="wait">
+//           <motion.div key={L.name} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
+//             <L.icon className="h-10 w-10 text-cyan-300" />
+//             <div className="mt-3 font-comic text-3xl tracking-wider text-white">{L.name}</div>
+//             <div className="mt-1 inline-block border-2 border-black bg-amber-400 px-2 text-xs font-semibold text-black">{L.tag}</div>
+//             <p className="mt-4 text-sm leading-relaxed text-zinc-300">{L.detail}</p>
+//           </motion.div>
+//         </AnimatePresence>
+//       </div>
+//     </div>
+//   );
+// }
 
-function EdgeCard({ e }: { e: (typeof EDGE)[number] }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <button onClick={() => setOpen((v) => !v)} aria-expanded={open}
-      className="flex flex-col gap-3 border-[3px] border-amber-500 bg-[#1f160d] p-4 text-left shadow-[5px_5px_0_#5a3412] transition-transform hover:-translate-y-1">
-      <div className="flex items-center gap-2 font-comic text-xl tracking-wider text-white"><e.icon className="h-5 w-5 text-cyan-300" />{e.title}</div>
-      <div className="text-sm text-zinc-400"><span className="mr-2 border border-black bg-amber-400 px-1.5 font-comic text-xs text-black">BREAKS</span>{e.breaks}</div>
-      <AnimatePresence initial={false}>
-        {open ? (
-          <motion.div key="fix" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
-            <div className="text-sm text-zinc-200"><span className="mr-2 border border-black bg-cyan-400 px-1.5 font-comic text-xs text-black">FIX</span>{e.fix}</div>
-          </motion.div>
-        ) : (
-          <span key="hint" className="text-xs text-cyan-300">Tap to see the fix</span>
-        )}
-      </AnimatePresence>
-    </button>
-  );
-}
+// function EdgeCard({ e }: { e: (typeof EDGE)[number] }) {
+//   const [open, setOpen] = useState(false);
+//   return (
+//     <button onClick={() => setOpen((v) => !v)} aria-expanded={open}
+//       className="flex flex-col gap-3 border-[3px] border-amber-500 bg-[#1f160d] p-4 text-left shadow-[5px_5px_0_#5a3412] transition-transform hover:-translate-y-1">
+//       <div className="flex items-center gap-2 font-comic text-xl tracking-wider text-white"><e.icon className="h-5 w-5 text-cyan-300" />{e.title}</div>
+//       <div className="text-sm text-zinc-400"><span className="mr-2 border border-black bg-amber-400 px-1.5 font-comic text-xs text-black">BREAKS</span>{e.breaks}</div>
+//       <AnimatePresence initial={false}>
+//         {open ? (
+//           <motion.div key="fix" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
+//             <div className="text-sm text-zinc-200"><span className="mr-2 border border-black bg-cyan-400 px-1.5 font-comic text-xs text-black">FIX</span>{e.fix}</div>
+//           </motion.div>
+//         ) : (
+//           <span key="hint" className="text-xs text-cyan-300">Tap to see the fix</span>
+//         )}
+//       </AnimatePresence>
+//     </button>
+//   );
+// }
 
-const SubHead = ({ children }: { children: string }) => (
-  <h4 className="mb-4 mt-10 font-comic text-2xl tracking-wider text-white">{children}</h4>
-);
+// const SubHead = ({ children }: { children: string }) => (
+//   <h4 className="mb-4 mt-10 font-comic text-2xl tracking-wider text-white">{children}</h4>
+// );
 
 export default function ArchitectureDiagrams() {
   const [id, setId] = useState("arch");
