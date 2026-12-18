@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import type { IconType } from "react-icons";
-import { FiMonitor, FiServer, FiDatabase, FiFolder, FiRadio, FiZap, FiShield, FiWifiOff, FiCloudOff, FiGlobe } from "react-icons/fi";
+// import type { IconType } from "react-icons";
+// import { FiMonitor, FiServer, FiDatabase, FiFolder, FiRadio, FiZap, FiShield, FiWifiOff, FiCloudOff, FiGlobe } from "react-icons/fi";
 import MermaidDiagram from "./MermaidDiagram";
 
 /* Reconstructed from the responsibilities listed for the Eleviant Tech role (May 2022 - Oct 2025).
@@ -80,23 +80,23 @@ const TABS = [
     note: "Simplified illustration with generic column names, not the production schema." },
 ];
 
-type Layer = { icon: IconType; name: string; tag: string; detail: string };
-const LAYERS: Layer[] = [
-  { icon: FiMonitor, name: "Presentation", tag: "React + TypeScript", detail: "Reusable components and React lazy loading for a faster first load." },
-  { icon: FiServer, name: "API", tag: "ASP.NET Core", detail: "REST endpoints for business workflows, with role-based access across user roles." },
-  { icon: FiDatabase, name: "Data", tag: "SQL Server", detail: "Master, mapping and transaction tables, stored procedures, tuned queries and indexes." },
-  { icon: FiFolder, name: "Files", tag: "Azure Blob", detail: "Application file management." },
-  { icon: FiRadio, name: "Real-time", tag: "PubNub · Twilio · FCM", detail: "Live status updates, third-party communication and push notifications in the earlier leave work." },
-  { icon: FiZap, name: "Caching & queues", tag: "None claimed", detail: "Performance came from indexing and query tuning, lazy loading and frontend optimisation." },
-  { icon: FiShield, name: "Quality", tag: "xUnit · SonarQube", detail: "About 70% coverage, 300+ findings resolved, peer reviews, Git and Azure DevOps." },
-];
+// type Layer = { icon: IconType; name: string; tag: string; detail: string };
+// const LAYERS: Layer[] = [
+//   { icon: FiMonitor, name: "Presentation", tag: "React + TypeScript", detail: "Reusable components and React lazy loading for a faster first load." },
+//   { icon: FiServer, name: "API", tag: "ASP.NET Core", detail: "REST endpoints for business workflows, with role-based access across user roles." },
+//   { icon: FiDatabase, name: "Data", tag: "SQL Server", detail: "Master, mapping and transaction tables, stored procedures, tuned queries and indexes." },
+//   { icon: FiFolder, name: "Files", tag: "Azure Blob", detail: "Application file management." },
+//   { icon: FiRadio, name: "Real-time", tag: "PubNub · Twilio · FCM", detail: "Live status updates, third-party communication and push notifications in the earlier leave work." },
+//   { icon: FiZap, name: "Caching & queues", tag: "None claimed", detail: "Performance came from indexing and query tuning, lazy loading and frontend optimisation." },
+//   { icon: FiShield, name: "Quality", tag: "xUnit · SonarQube", detail: "About 70% coverage, 300+ findings resolved, peer reviews, Git and Azure DevOps." },
+// ];
 
 /* VERIFY: the second and third scenarios are inferences about system behaviour. Edit to match reality. */
-const EDGE = [
-  { icon: FiWifiOff, title: "Connection drops", breaks: "A real-time event is missed.", fix: "The API is the source of truth; after reconnect the UI re-fetches current state." },
-  { icon: FiCloudOff, title: "Provider outage", breaks: "PubNub or Twilio is down.", fix: "The database change commits first and notifications are side effects, so the operation never rolls back." },
-  { icon: FiGlobe, title: "Time zones", breaks: "Users sit in different regions.", fix: "Schedules and notifications render per configured local time zone." },
-];
+// const EDGE = [
+//   { icon: FiWifiOff, title: "Connection drops", breaks: "A real-time event is missed.", fix: "The API is the source of truth; after reconnect the UI re-fetches current state." },
+//   { icon: FiCloudOff, title: "Provider outage", breaks: "PubNub or Twilio is down.", fix: "The database change commits first and notifications are side effects, so the operation never rolls back." },
+//   { icon: FiGlobe, title: "Time zones", breaks: "Users sit in different regions.", fix: "Schedules and notifications render per configured local time zone." },
+// ];
 
 // function LayerExplorer() {
 //   const [i, setI] = useState(0);
